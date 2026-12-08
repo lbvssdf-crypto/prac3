@@ -1,0 +1,13 @@
+<!doctype html><html lang="ru"><meta charset="utf-8"><meta name="viewport" content="width=device-width">
+<title>Прогноз выручки</title><style>
+body{font:16px/1.5 system-ui;color:#183748;max-width:1120px;margin:32px auto;padding:0 20px}
+h1,h2{line-height:1.15} h1{font-size:38px} img{width:100%} table{border-collapse:collapse;font-size:14px}
+td,th{border-bottom:1px solid #ccd7db;padding:8px;text-align:left} section{overflow-x:auto}
+</style><main><h1>Прогноз выручки</h1><p>Учебное предприятие · синтетические данные</p>
+<h2>857.21 тыс. руб. на 2026-01-01</h2>
+<p>MAE за 60 контрольных дней — 6.85 тыс. руб.
+Базовый прогноз — 18.46 тыс. руб. по MAE.</p>
+<img src="forecast.png" alt="Факт, однодневный прогноз и сезонный ориентир">
+<p><a href="forecast.csv">Дневные значения CSV</a></p><h2>Каталог продуктов данных</h2>
+<section><table><tr><th>Продукт</th><th>Домен</th><th>Владелец</th><th>Ключ</th><th>Единица</th><th>Контракт</th><th>Источники</th></tr>
+<tr><td>sales.daily</td><td>Продажи</td><td>Руководитель учета продаж</td><td>day</td><td>тыс. руб.</td><td>Закрытый день по Москве, одна строка на дату, выручка ≥ 0.</td><td>исходный продукт</td></tr><tr><td>market.rates</td><td>Рыночные данные</td><td>Руководитель рыночной аналитики</td><td>id</td><td>руб./USD</td><td>Событие с московской меткой времени, курс &gt; 0. Повтор ID обозначает повторную доставку.</td><td>исходный продукт</td></tr><tr><td>planning.features</td><td>Планирование</td><td>Владелец модели</td><td>дата прогноза</td><td>смешанные</td><td>Календарные признаки на дату и последний курс предшествующего дня. В памяти процесса.</td><td>market.rates</td></tr><tr><td>planning.forecast</td><td>Планирование</td><td>Руководитель планирования</td><td>day</td><td>тыс. руб.</td><td>Однодневный прогноз, базовый прогноз и факт после закрытия дня. Пустой факт разрешен только на будущую дату.</td><td>planning.features, sales.daily</td></tr></table></section></main></html>

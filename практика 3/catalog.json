@@ -1,0 +1,6 @@
+[
+  {"id":"sales.daily","owner":"Руководитель учета продаж","domain":"Продажи","file":"data/sales.csv","key":"day","unit":"тыс. руб.","contract":"Закрытый день по Москве, одна строка на дату, выручка ≥ 0.","parents":[]},
+  {"id":"market.rates","owner":"Руководитель рыночной аналитики","domain":"Рыночные данные","file":"data/rates.jsonl","key":"id","unit":"руб./USD","contract":"Событие с московской меткой времени, курс > 0. Повтор ID обозначает повторную доставку.","parents":[]},
+  {"id":"planning.features","owner":"Владелец модели","domain":"Планирование","file":null,"key":"дата прогноза","unit":"смешанные","contract":"Календарные признаки на дату и последний курс предшествующего дня. В памяти процесса.","parents":["market.rates"]},
+  {"id":"planning.forecast","owner":"Руководитель планирования","domain":"Планирование","file":"results/forecast.csv","key":"day","unit":"тыс. руб.","contract":"Однодневный прогноз, базовый прогноз и факт после закрытия дня. Пустой факт разрешен только на будущую дату.","parents":["planning.features","sales.daily"]}
+]
